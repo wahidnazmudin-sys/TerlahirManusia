@@ -52,12 +52,48 @@ Foto founder dipakai di 2 tempat:
 
 Bisa juga drag-and-drop: zip folder ini, lalu drop di Netlify Drop.
 
-### Opsi C — GitHub Pages
+### Opsi C — GitHub Pages + domain sendiri (terlahirmanusia.my.id)
 
-1. Push repo ini ke GitHub.
+**1. Push & aktifkan Pages di GitHub**
+
+1. Push repo ini ke GitHub (repo baru, misal `terlahir-manusia-website`).
 2. Di repo → **Settings → Pages** → Source: **Deploy from a branch**.
 3. Branch: `main`, folder: `/ (root)`. Save.
-4. Website live di `https://<username>.github.io/terlahir-manusia-website/`.
+4. Di kolom **Custom domain**, isi: `terlahirmanusia.my.id` → Save.
+   File `CNAME` berisi domain ini sudah ada di repo, jadi GitHub tidak akan
+   menghapusnya saat deploy ulang.
+5. Tunggu sampai muncul centang **DNS check successful**, lalu centang
+   **Enforce HTTPS** (sertifikat gratis GitHub, biasanya jadi dalam
+   beberapa menit–jam setelah DNS benar).
+
+**2. Atur DNS di DomainMurah**
+
+Login ke DomainMurah → cari domain `terlahirmanusia.my.id` → **DNS Management /
+Kelola DNS**. Hapus record A lama yang mengarah ke IP DomainMurah, lalu buat:
+
+| Type | Host / Name | Value |
+| --- | --- | --- |
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| CNAME | `www` | `<username>.github.io` |
+
+Ganti `<username>` dengan username GitHub BOS. Contoh: kalau username-nya
+`wahidnazmudin`, isinya `wahidnazmudin.github.io` — tanpa `https://`, tanpa
+garis miring di akhir.
+
+> Catatan: saat dicek 28 Nov 2026, `terlahirmanusia.my.id` masih mengarah ke
+> `198.18.43.59` (IP default DomainMurah). Itu yang harus diganti dengan
+> 4 IP GitHub di atas. DNS bisa butuh sampai 24 jam untuk tersebar penuh,
+> biasanya 15 menit–2 jam sudah bisa dibuka.
+
+**3. Cek**
+
+Buka https://terlahirmanusia.my.id — kalau masih muncul halaman lama /
+parkir DomainMurah, DNS-nya belum tersebar. Cek di
+[dnschecker.org](https://dnschecker.org/#A/terlahirmanusia.my.id),
+harusnya muncul 4 IP GitHub di atas.
 
 ## Jalankan lokal
 
