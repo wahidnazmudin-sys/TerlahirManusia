@@ -241,6 +241,7 @@
       .mock-note{font-family:"JetBrains Mono",monospace;font-size:.7rem;color:var(--muted);margin-top:10px}
       .status{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:#141613;color:#f5f0e4;border:1px solid #141613}
       .status.concept{background:transparent;color:var(--sage-strong);border:1.5px solid var(--sage)}
+      .status.internal{background:var(--sage-soft);color:var(--ink);border-color:var(--sage-soft)}
       .work .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
       .work .body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
       .work .cat{font-family:"JetBrains Mono",monospace;font-size:.73rem;font-weight:600;color:var(--sage-strong);letter-spacing:.06em;text-transform:uppercase}
@@ -286,6 +287,55 @@
       @media (max-width:700px){ .addons .rows{grid-template-columns:1fr} }
       .addons .row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line);font-size:.95rem}
       .addons .row span{color:var(--muted);text-align:right;font-size:.88rem}
+
+
+      /* kalkulator estimasi harga */
+      .calc{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start}
+      @media (max-width:899px){ .calc{grid-template-columns:1fr} }
+      .calc fieldset{border:0;margin:0 0 26px;padding:0}
+      .calc legend{font-family:"Playfair Display",serif;font-size:1.15rem;font-weight:600;margin-bottom:14px;padding:0}
+      .calc .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      @media (max-width:560px){ .calc .opts{grid-template-columns:1fr} }
+      .opt{position:relative;display:block;cursor:pointer}
+      .opt input{position:absolute;opacity:0;width:44px;height:44px;top:8px;left:8px;margin:0;cursor:pointer}
+      .opt .card{display:block;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);padding:16px 16px 14px;min-height:44px;transition:border-color .2s,background .2s}
+      .opt .card b{display:block;font-size:1rem;margin-bottom:4px}
+      .opt .card .d{display:block;color:var(--muted);font-size:.88rem;margin-bottom:8px}
+      .opt .card .pr{display:block;font-family:"JetBrains Mono",monospace;font-size:.82rem;font-weight:600;color:var(--sage-strong)}
+      .opt .card .rec{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--sage-soft);color:var(--ink);border-radius:999px;padding:2px 8px;margin-bottom:6px}
+      .opt .card .tick{display:none;font-weight:800;color:var(--sage-strong)}
+      .opt input:checked + .card{border-color:var(--sage-strong);background:var(--sage-soft)}
+      .opt input:checked + .card .tick{display:inline}
+      .opt input:focus-visible + .card{outline:2.5px solid var(--focus);outline-offset:2px}
+      .opt:hover .card{border-color:var(--sage)}
+      .stepper{display:flex;align-items:center;gap:14px;margin-top:6px}
+      .stepper button{width:44px;height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.3rem;font-weight:700;cursor:pointer;font-family:inherit;line-height:1}
+      .stepper button:hover{border-color:var(--sage)}
+      .stepper button:disabled{opacity:.4;cursor:not-allowed}
+      .stepper .val{font-family:"JetBrains Mono",monospace;font-size:1.15rem;font-weight:700;min-width:2ch;text-align:center}
+      .calc .help{color:var(--muted);font-size:.88rem;margin-top:8px}
+      .calc .adds{display:grid;gap:12px}
+      .calc-result{border:1.5px solid var(--line);border-radius:14px;background:var(--surface);padding:24px;position:sticky;top:96px;min-height:340px}
+      @media (max-width:899px){ .calc-result{position:static} }
+      .calc-result .rt{font-family:"JetBrains Mono",monospace;font-size:.74rem;font-weight:600;color:var(--sage-strong);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+      .calc-total{font-family:"Playfair Display",serif;font-size:1.9rem;font-weight:700;line-height:1.15;margin-bottom:16px}
+      .calc-total small{display:block;font-family:inherit;font-size:.95rem;font-weight:600;color:var(--muted)}
+      .calc-lines{list-style:none;margin:0 0 14px;padding:0}
+      .calc-lines li{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-top:1px solid var(--line);font-size:.92rem}
+      .calc-lines li b{font-family:"JetBrains Mono",monospace;font-weight:600;white-space:nowrap}
+      .calc-rec{border-top:1px solid var(--line);padding-top:12px;margin-bottom:14px}
+      .calc-rec .rt{margin-bottom:4px}
+      .calc-note{color:var(--muted);font-size:.86rem;margin-bottom:18px}
+      .calc-result .btn{width:100%;text-align:center}
+      .calc-alt{display:block;text-align:center;margin-top:12px;font-size:.9rem;font-weight:600}
+      .calc-bar{display:none}
+      @media (max-width:899px){
+        .calc-bar{display:flex;align-items:center;gap:12px;position:sticky;bottom:0;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:18px}
+        .calc-bar .bt{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:.9rem;flex:1}
+        .calc-bar .btn{flex:none}
+      }
+      .paket-calc-link{margin-top:18px;font-weight:700}
+      @media (prefers-reduced-motion:reduce){ .opt .card{transition:none} }
 
       /* testimonial placeholder */
       .testi{border:1.5px dashed var(--line);border-radius:12px;padding:44px 30px;text-align:center;background:var(--surface)}
@@ -638,7 +688,7 @@
                 <img class="mock-shot" src="assets/images/shot-terlahir-manusia.webp" width="800" height="500" loading="lazy" alt="Tampilan situs terlahirmanusia.my.id — hero website studio Terlahir Manusia">
               </div>
               <div class="body">
-                <div class="meta"><span class="status">Proyek Klien</span><span class="cat">Company Profile &amp; Business Website</span></div>
+                <div class="meta"><span class="status internal">Proyek Internal</span><span class="cat">Company Profile &amp; Business Website</span></div>
                 <h3>Terlahir Manusia</h3>
                 <p>Website studio ini sendiri — menampilkan layanan web development, portofolio, paket harga, FAQ, dan formulir konsultasi yang terhubung ke WhatsApp.</p>
                 <div class="feat"><span>Layanan</span><span>Portofolio</span><span>Paket Harga</span><span>Form Konsultasi</span></div>
@@ -798,6 +848,59 @@
               <div class="row"><b>Chatbot WhatsApp &amp; AI</b><span>Mulai Rp 2,5 jt — setup awal, di luar biaya langganan platform</span></div>
             </div>
             <p style="color:var(--muted);font-size:.86rem;margin-top:14px">*Integrasi payment gateway, API pihak ketiga, dan langganan layanan eksternal (domain, hosting, platform AI/chatbot) mengikuti biaya penyedia masing-masing. Rinciannya akan dijelaskan saat konsultasi.</p>
+                      <p class="paket-calc-link"><a href="#kalkulator">Belum yakin paketnya? Hitung estimasi Anda di bawah →</a></p>
+</div>
+        </div>
+      </section>
+
+
+      <!-- KALKULATOR ESTIMASI HARGA -->
+      <section id="kalkulator">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="tag">Kalkulator Estimasi</p>
+            <h2>Hitung perkiraan biaya website Anda</h2>
+            <p>Pilih jenis website dan tambahannya — estimasinya langsung tampil, lalu kirim hasilnya ke WhatsApp kami untuk konsultasi gratis.</p>
+          </div>
+          <div class="calc">
+            <div>
+              <fieldset>
+                <legend>1. Pilih jenis website</legend>
+                <div class="opts">
+                  <label class="opt"><input type="radio" name="calcPlan" value="starter" data-name="Starter Website" data-price="2000000"><span class="card"><b>Starter Website <span class="tick" aria-hidden="true">✓</span></b><span class="d">Landing page 1 halaman untuk promosi &amp; konversi</span><span class="pr">Mulai dari Rp 2.000.000</span></span></label>
+                  <label class="opt"><input type="radio" name="calcPlan" value="business" data-name="Business Website" data-price="4500000" checked><span class="card"><span class="rec">Rekomendasi</span><b>Business Website <span class="tick" aria-hidden="true">✓</span></b><span class="d">Company profile 5–7 halaman untuk UMKM &amp; perusahaan</span><span class="pr">Mulai dari Rp 4.500.000</span></span></label>
+                  <label class="opt"><input type="radio" name="calcPlan" value="professional" data-name="Professional Website" data-price="8500000"><span class="card"><b>Professional Website <span class="tick" aria-hidden="true">✓</span></b><span class="d">Fitur &amp; integrasi khusus, hingga 10–15 halaman / toko online</span><span class="pr">Mulai dari Rp 8.500.000</span></span></label>
+                  <label class="opt"><input type="radio" name="calcPlan" value="custom" data-name="Custom Web Application" data-price="15000000"><span class="card"><b>Custom Web Application <span class="tick" aria-hidden="true">✓</span></b><span class="d">Aplikasi web &amp; sistem bisnis sesuai kebutuhan</span><span class="pr">Mulai dari Rp 15.000.000</span></span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>2. Tambahan (opsional)</legend>
+                <div class="adds">
+                  <div class="opt" style="cursor:default"><span class="card" style="cursor:default"><b>Fitur tambahan — Rp 500.000 per fitur</b><span class="stepper"><button type="button" id="featMinus" aria-label="Kurangi fitur tambahan" disabled>−</button><span class="val" id="featVal" aria-live="polite">0</span><button type="button" id="featPlus" aria-label="Tambah fitur tambahan">+</button></span><span class="help">Contoh: halaman tambahan, katalog produk, formulir booking, galeri khusus.</span></span></div>
+                  <label class="opt"><input type="checkbox" id="calcChatbot"><span class="card"><b>WhatsApp chatbot &amp; AI setup <span class="tick" aria-hidden="true">✓</span></b><span class="d">Balas pelanggan otomatis + catat lead dari WhatsApp</span><span class="pr">Rp 2.500.000 sekali bayar</span></span></label>
+                  <label class="opt"><input type="checkbox" id="calcDomain"><span class="card"><b>Domain + hosting <span class="tick" aria-hidden="true">✓</span></b><span class="d">Nama domain + hosting tahun pertama dan berikutnya</span><span class="pr">Rp 750.000/tahun</span></span></label>
+                  <label class="opt"><input type="checkbox" id="calcMaint"><span class="card"><b>Maintenance <span class="tick" aria-hidden="true">✓</span></b><span class="d">Perawatan, pembaruan &amp; bantuan teknis tiap bulan</span><span class="pr">Rp 350.000/bulan</span></span></label>
+                </div>
+              </fieldset>
+            </div>
+            <div class="calc-result" aria-live="polite">
+              <p class="rt">Estimasi investasi Anda</p>
+              <p class="calc-total"><small>Mulai dari</small><span id="calcTotal">Rp 4.500.000</span></p>
+              <ul class="calc-lines" id="calcLines">
+                <li><span>Business Website</span><b>Rp 4.500.000</b></li>
+              </ul>
+              <div class="calc-rec" id="calcRec" hidden>
+                <p class="rt">Biaya berkala</p>
+                <ul class="calc-lines" id="calcRecLines" style="margin-bottom:0"></ul>
+              </div>
+              <p class="calc-note">Ini estimasi awal dengan harga mulai dari. Harga final mengikuti jumlah halaman, fitur, dan kerumitan kebutuhan Anda — dikunci transparan dalam penawaran resmi setelah konsultasi gratis.</p>
+              <a class="btn btn-dark" id="calcWa" href="https://wa.me/628998702799?text=Halo%20Terlahir%20Manusia%2C%20saya%20tertarik%20menggunakan%20layanan%20web%20development.%20Bisa%20saya%20konsultasikan%20kebutuhan%20website%20saya%3F" target="_blank" rel="noopener">Konsultasikan hasil ini via WhatsApp</a>
+              <a class="calc-alt" href="#kontak">Atau isi formulir konsultasi</a>
+            </div>
+          </div>
+          <div class="calc-bar">
+            <span class="bt" id="calcBarTotal">Mulai dari Rp 4.500.000</span>
+            <a class="btn btn-dark" id="calcWaBar" href="https://wa.me/628998702799?text=Halo%20Terlahir%20Manusia%2C%20saya%20tertarik%20menggunakan%20layanan%20web%20development.%20Bisa%20saya%20konsultasikan%20kebutuhan%20website%20saya%3F" target="_blank" rel="noopener">Konsultasi via WhatsApp</a>
           </div>
         </div>
       </section>
@@ -1108,6 +1211,68 @@
             paintWaFloat();
           }, {threshold: 0.15}).observe(briefFormEl);
         }
+
+
+        /* ---------- Kalkulator estimasi harga ---------- */
+        (function(){
+          var plans = document.querySelectorAll('input[name="calcPlan"]');
+          if(!plans.length) return;
+          var feat = 0;
+          var featVal = document.getElementById("featVal");
+          var minus = document.getElementById("featMinus");
+          var plus = document.getElementById("featPlus");
+          var chatbot = document.getElementById("calcChatbot");
+          var domain = document.getElementById("calcDomain");
+          var maint = document.getElementById("calcMaint");
+          var totalEl = document.getElementById("calcTotal");
+          var linesEl = document.getElementById("calcLines");
+          var recEl = document.getElementById("calcRec");
+          var recLinesEl = document.getElementById("calcRecLines");
+          var wa = document.getElementById("calcWa");
+          var waBar = document.getElementById("calcWaBar");
+          var barTotal = document.getElementById("calcBarTotal");
+          function rp(n){ return "Rp " + n.toLocaleString("id-ID"); }
+          function line(label, val){ return "<li><span>" + label + "</span><b>" + val + "</b></li>"; }
+          function update(){
+            var sel = document.querySelector('input[name="calcPlan"]:checked');
+            var price = parseInt(sel.getAttribute("data-price"), 10);
+            var name = sel.getAttribute("data-name");
+            var total = price + feat * 500000 + (chatbot.checked ? 2500000 : 0);
+            totalEl.textContent = rp(total);
+            barTotal.textContent = "Mulai dari " + rp(total);
+            var html = line(name, rp(price));
+            if(feat > 0) html += line("Fitur tambahan × " + feat, rp(feat * 500000));
+            if(chatbot.checked) html += line("WhatsApp chatbot & AI setup", rp(2500000));
+            linesEl.innerHTML = html;
+            var rec = "";
+            if(domain.checked) rec += line("Domain + hosting", "Rp 750.000/tahun");
+            if(maint.checked) rec += line("Maintenance", "Rp 350.000/bulan");
+            recLinesEl.innerHTML = rec;
+            recEl.hidden = !rec;
+            featVal.textContent = feat;
+            minus.disabled = feat <= 0;
+            plus.disabled = feat >= 10;
+            var adds = [];
+            if(feat > 0) adds.push(feat + " fitur tambahan (" + rp(feat * 500000) + ")");
+            if(chatbot.checked) adds.push("WhatsApp chatbot & AI setup (" + rp(2500000) + ")");
+            var recs = [];
+            if(domain.checked) recs.push("domain + hosting Rp 750.000/tahun");
+            if(maint.checked) recs.push("maintenance Rp 350.000/bulan");
+            var msg = "Halo Terlahir Manusia, saya baru menghitung estimasi di website.\n" +
+              "Jenis website: " + name + " (mulai dari " + rp(price) + ").\n";
+            if(adds.length) msg += "Tambahan: " + adds.join(", ") + ".\n";
+            msg += "Estimasi sekali bayar: mulai dari " + rp(total) + ".\n";
+            if(recs.length) msg += "Biaya berkala: " + recs.join(", ") + ".\n";
+            msg += "Bisa saya konsultasikan kebutuhan saya?";
+            var href = "https://wa.me/628998702799?text=" + encodeURIComponent(msg);
+            wa.href = href; waBar.href = href;
+          }
+          plans.forEach(function(r){ r.addEventListener("change", update); });
+          [chatbot, domain, maint].forEach(function(c){ c.addEventListener("change", update); });
+          minus.addEventListener("click", function(){ if(feat > 0){ feat--; update(); } });
+          plus.addEventListener("click", function(){ if(feat < 10){ feat++; update(); } });
+          update();
+        })();
 
         /* ---------- Plan picker -> form ---------- */
         document.querySelectorAll(".plan-pick").forEach(function(btn){
