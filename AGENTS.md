@@ -23,7 +23,10 @@ terlahir-manusia-website/
     ├── apple-touch-icon.png    # Apple touch icon 180×180
     └── images/
         ├── wahid-nazmudin.webp # Foto founder halaman (hero + kartu founder Tentang)
-        └── wahid-nazmudin.jpg  # Foto founder untuk og:image
+        ├── wahid-nazmudin.jpg  # Foto founder untuk og:image
+        ├── shot-delta-minimarket.webp  # Screenshot hero minimarketmurah.com (kartu Portofolio)
+        ├── shot-delta-cool.webp        # Screenshot section Produk deltacoolindo.com (kartu Portofolio)
+        └── shot-terlahir-manusia.webp  # Screenshot hero terlahirmanusia.my.id (kartu Portofolio)
 ```
 
 - Tidak ada build step, tidak ada database, tidak ada framework.
@@ -49,18 +52,15 @@ terlahir-manusia-website/
   `index-with-intro.html` disalin ke `index.html`, bersama FAQ baru
   10 pertanyaan dan `assets/logo.png`. `index-with-intro.html` dipertahankan
   sebagai salinan identik.
-- BOS **sudah menyetujui** deploy FAQ baru + animasi intro ke live
-  (30 Nov 2026 23:15, tugas kantor #22).
-- **Deploy belum terjadi:** `git push` terhalang login GitHub — `gh` di VM
-  ini belum login (dua kode device flow kedaluwarsa tanpa dipakai,
-  30 Nov 2026). Remote `origin` sudah ditambahkan:
-  `https://github.com/wahidnazmudin-sys/terlahir-manusia-website.git`.
-- **Situs live masih versi lama:** FAQ 6 pertanyaan, tanpa intro
-  (terverifikasi 2 Des 2026 07:30 WIB — HTTP 200, 716.180 byte,
-  pertanyaan FAQ baru tidak ditemukan, 0 kemunculan "intro").
-- Begitu BOS login GitHub (kode device baru): `git push -u origin main`,
-  tunggu 1–3 menit, lalu verifikasi live mengikuti checklist di bawah
-  (FAQ 10 pertanyaan tampil, intro tampil, ukuran ~720.030 byte).
+- **Deploy SELESAI (3 Des 2026 21:11):** BOS push sendiri repo v3
+  (commit s.d. `09e2037`) ke GitHub; live terverifikasi malam itu juga
+  oleh Web Design (21:13) dan Web Dev: https://terlahirmanusia.my.id
+  HTTP 200, 75.532 byte — FAQ 10 pertanyaan tampil, animasi intro
+  tampil, Paket Komponen TM v1 aktif (toggle tema, validasi form, chip
+  ink, flag "Rekomendasi"), aset teroptimasi (foto WebP, tanpa base64
+  inline), semua aset HTTP 200, tautan WA memakai pesan resmi. Tugas
+  kantor #22 tuntas deploy-nya; commit AGENTS.md sesudah 09e2037
+  bersifat dokumentasi dan ikut push berikutnya.
 - **Paket Komponen TM v1 diterapkan di repo (3 Des 2026 malam, atas
   persetujuan BOS 20:57; spek Web Design
   `~/workspace/custom-skills/terlahir-office/web-design/SPEK-TERAPKAN-PAKET-KOMPONEN-v1.md`):**
@@ -81,8 +81,7 @@ terlahir-manusia-website/
   10 ms — uji A/B tanpa intro memberi LCP sama, jadi penyebabnya bobot
   aset (HTML 709 KB berisi gambar base64 inline, foto founder 634 KB,
   logo intro 207 KB), bukan animasi intro; optimasi aset menunggu
-  keputusan BOS/Web Design. **Belum live — menunggu push BOS** (push
-  yang sama juga menerbitkan FAQ + intro tugas #22).
+  keputusan BOS/Web Design. Sudah live sejak push BOS 3 Des 2026 21:11 (lihat status deploy di atas).
 - **Optimasi aset diterapkan di repo (3 Des 2026 malam, persetujuan BOS
   21:06; spek Web Design SPEK-OPTIMASI-ASET-v1.md):** 4 gambar base64
   inline dieksternalisasi (favicon 64×64 3,6 KB, apple-touch-icon
@@ -95,9 +94,7 @@ terlahir-manusia-website/
   CLS 0, TBT 0 ms (elemen LCP = H1 teks; preconnect font sudah ada,
   tanpa preload gambar). Tampilan terverifikasi tidak berubah
   (screenshot 360/1280 terang-gelap, intro & reduced-motion bersih).
-  Zip repo terbaru diserahkan ke BOS untuk push sendiri; zip 21:05
-  (commit 31a712a saja) jangan dipakai. **Live belum berubah sampai
-  BOS push.**
+  Zip repo v3 diserahkan ke BOS dan BOS push 3 Des 2026 21:11 — live resmi versi baru.
 - Perubahan konten (teks, harga, FAQ, foto) WAJIB diterapkan ke **kedua**
   file (`index.html` dan `index-with-intro.html`) supaya tidak ketinggalan.
 
@@ -158,3 +155,9 @@ Lakukan berurutan. Jangan ada langkah yang dilewati.
 python3 -m http.server 8000
 # lalu buka http://localhost:8000
 ```
+
+## Keamanan (4 Des 2026)
+- Meta keamanan di <head>: referrer strict-origin-when-cross-origin + CSP (script/style 'unsafe-inline' karena skrip anti-flash & gaya inline; font Google diizinkan). GitHub Pages tidak bisa header kustom (HSTS/nosniff tidak tersedia dari Pages) — CSP meta adalah perlindungan yang tersedia tanpa CDN tambahan.
+
+## Portofolio (4 Des 2026 malam)
+- Section #portofolio dirombak mengikuti spek Web Design SPEK-PORTO-SITUS-UTAMA-v1.md (perintah BOS: visual kartu sinkron dengan situs asli, seperti portofolio Vercel): 3 kartu Proyek Klien memakai screenshot asli (Delta Minimarket — hero minimarketmurah.com; Delta Cool Indo — section Produk deltacoolindo.com; Terlahir Manusia — hero terlahirmanusia.my.id + tautan kecil "Portofolio pribadi" ke wahidnazmudin.vercel.app), 2 kartu Konsep memakai mini-UI CSS berlabel "Ilustrasi tampilan" (Terlahir Finance, Desa Bersih). Kartu CV AKMJ dihapus (digantikan Delta Minimarket, mengikuti keputusan BOS 3 Des 2026 di portofolio Vercel). Badge "Proyek Klien"/"Konsep" di badan kartu; mock-bar berdomain di atas visual; screenshot WebP 800×500 lazy + dimensi eksplisit (CLS 0). Contoh pekerjaan nyata di FAQ disinkronkan dengan susunan kartu ini.

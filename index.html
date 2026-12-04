@@ -3,6 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
     <meta name="color-scheme" content="light dark" />
     <script>document.documentElement.classList.add('js');try{var tmTheme=localStorage.getItem('tm-theme');if(tmTheme==='dark'||tmTheme==='light'){document.documentElement.setAttribute('data-theme',tmTheme);}}catch(e){}</script>
     <link rel="icon" type="image/png" href="assets/favicon.png" />
@@ -218,13 +220,28 @@
       .chip[aria-pressed="true"]{background:var(--charcoal);border-color:var(--charcoal);color:var(--cream)}
       .work{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);display:flex;flex-direction:column}
       .work[hidden]{display:none}
-      .work .visual{height:168px;position:relative;padding:20px;display:flex;flex-direction:column;justify-content:space-between;color:#f5f0e4}
-      .work .visual .ini{font-family:"Playfair Display",serif;font-size:2.1rem;font-weight:700;line-height:1}
-      .work .visual .dom{font-family:"JetBrains Mono",monospace;font-size:.74rem;opacity:.85}
-      .work .visual::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1px);background-size:20px 20px;pointer-events:none}
-      .v-akmj{background:#3d4a3a}.v-delta{background:#274b52}.v-tm{background:#22241f}.v-fin{background:#3a3f55}.v-desa{background:#5c7059}
-      .status{position:absolute;top:16px;right:16px;z-index:2;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:rgba(10,12,8,.55);color:#e9f2df;border:1px solid rgba(255,255,255,.35)}
-      .status.concept{background:rgba(10,12,8,.55);color:#f3d9a4;border-color:rgba(243,217,164,.5)}
+      .work .visual{position:relative;border-bottom:1px solid var(--line);background:var(--surface-2)}
+      .mock-bar{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--muted)}
+      .mock-bar .dot{width:9px;height:9px;border-radius:50%;background:var(--sage);flex:none}
+      .mock-shot{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+      .mini{padding:14px;min-height:158px;font-size:.78rem;color:var(--ink)}
+      .mini-dash{display:grid;grid-template-columns:74px 1fr;gap:10px}
+      .mini-side{display:grid;gap:6px;align-content:start}
+      .mini-side span{background:var(--sage-soft);color:var(--ink);border-radius:6px;padding:5px 7px;font-weight:600;font-size:.7rem}
+      .mini-side span.on{background:var(--sage);color:#141613}
+      .mini-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:9px}
+      .mini-cards div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px;font-weight:600;font-size:.7rem;line-height:1.35}
+      .mini-chart{display:flex;align-items:flex-end;gap:5px;height:34px}
+      .mini-chart i{flex:1;background:var(--sage);border-radius:3px 3px 0 0;display:block}
+      .mini-table{width:100%;border-collapse:collapse}
+      .mini-table th,.mini-table td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line);font-size:.72rem}
+      .mini-table th{color:var(--sage-strong);font-family:"JetBrains Mono",monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.05em}
+      .st-ok{color:var(--sage-strong);font-weight:700}
+      .mini-chip{display:inline-block;background:var(--sage-soft);color:var(--ink);border-radius:999px;padding:4px 10px;font-weight:600;font-size:.72rem;margin-top:9px}
+      .mock-note{font-family:"JetBrains Mono",monospace;font-size:.7rem;color:var(--muted);margin-top:10px}
+      .status{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:#141613;color:#f5f0e4;border:1px solid #141613}
+      .status.concept{background:transparent;color:var(--sage-strong);border:1.5px solid var(--sage)}
+      .work .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
       .work .body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
       .work .cat{font-family:"JetBrains Mono",monospace;font-size:.73rem;font-weight:600;color:var(--sage-strong);letter-spacing:.06em;text-transform:uppercase}
       .work h3{font-family:"Playfair Display",serif;font-size:1.3rem;font-weight:600;margin:7px 0 7px}
@@ -590,26 +607,25 @@
           </div>
           <div class="grid-3" id="workGrid">
             <article class="work reveal" data-cat="website">
-              <div class="visual v-akmj">
-                <span class="status">Proyek Klien</span>
-                <span class="ini">AKMJ</span>
-                <span class="dom">company profile · layanan servis elektronik</span>
+              <div class="visual">
+                <div class="mock-bar"><span class="dot"></span>minimarketmurah.com</div>
+                <img class="mock-shot" src="assets/images/shot-delta-minimarket.webp" width="800" height="500" loading="lazy" alt="Tampilan situs minimarketmurah.com — hero katalog peralatan minimarket Delta Minimarket">
               </div>
               <div class="body">
-                <span class="cat">Company Profile &amp; Electronic Service Website</span>
-                <h3>CV AKMJ — Anugerah Kembar Makmur Jaya</h3>
-                <p>Website perusahaan jasa servis elektronik yang dilengkapi katalog layanan, formulir permintaan servis, integrasi WhatsApp, desain responsif, SEO dasar, dan deployment.</p>
-                <div class="feat"><span>Katalog Layanan</span><span>Form Permintaan Servis</span><span>Integrasi WhatsApp</span><span>SEO Dasar</span></div>
+                <div class="meta"><span class="status">Proyek Klien</span><span class="cat">Business Website &amp; Online Catalog</span></div>
+                <h3>Delta Minimarket</h3>
+                <p>Website katalog peralatan minimarket dengan 9 kategori produk, paket toko Kelontong Custom dan A/B/C, pencarian produk, serta chat langsung dan WhatsApp untuk konsultasi.</p>
+                <div class="feat"><span>Katalog 9 Kategori</span><span>Paket Toko</span><span>Pencarian Produk</span><span>Chat Langsung</span></div>
+                <a class="visit" href="https://minimarketmurah.com" target="_blank" rel="noopener">Kunjungi Website →</a>
               </div>
             </article>
             <article class="work reveal" data-cat="website">
-              <div class="visual v-delta">
-                <span class="status">Proyek Klien</span>
-                <span class="ini">Delta Cool</span>
-                <span class="dom">deltacoolindo.com</span>
+              <div class="visual">
+                <div class="mock-bar"><span class="dot"></span>deltacoolindo.com — Katalog &amp; Layanan</div>
+                <img class="mock-shot" src="assets/images/shot-delta-cool.webp" width="800" height="500" loading="lazy" alt="Tampilan situs deltacoolindo.com — bagian produk peralatan pendingin Delta Cool Indo">
               </div>
               <div class="body">
-                <span class="cat">Business Website &amp; Digital Marketing</span>
+                <div class="meta"><span class="status">Proyek Klien</span><span class="cat">Business Website &amp; Digital Marketing</span></div>
                 <h3>Delta Cool Indo</h3>
                 <p>Proyek digital untuk bisnis layanan pendingin, mencakup kehadiran website bisnis dan pengembangan strategi Google Ads untuk menjangkau pelanggan baru.</p>
                 <div class="feat"><span>Website Bisnis</span><span>Google Ads</span><span>Strategi Digital</span></div>
@@ -617,40 +633,56 @@
               </div>
             </article>
             <article class="work reveal" data-cat="website">
-              <div class="visual v-tm">
-                <span class="status">Live</span>
-                <span class="ini">Terlahir Manusia</span>
-                <span class="dom">wahidnazmudin.vercel.app</span>
+              <div class="visual">
+                <div class="mock-bar"><span class="dot"></span>terlahirmanusia.my.id</div>
+                <img class="mock-shot" src="assets/images/shot-terlahir-manusia.webp" width="800" height="500" loading="lazy" alt="Tampilan situs terlahirmanusia.my.id — hero website studio Terlahir Manusia">
               </div>
               <div class="body">
-                <span class="cat">Personal Brand &amp; Portfolio Website</span>
+                <div class="meta"><span class="status">Proyek Klien</span><span class="cat">Company Profile &amp; Business Website</span></div>
                 <h3>Terlahir Manusia</h3>
-                <p>Website personal brand yang memperkenalkan identitas, layanan web development, proyek, dan solusi digital — cikal bakal studio Terlahir Manusia.</p>
-                <div class="feat"><span>Personal Branding</span><span>Portofolio</span><span>Layanan Digital</span></div>
-                <a class="visit" href="https://wahidnazmudin.vercel.app" target="_blank" rel="noopener">Kunjungi Website →</a>
+                <p>Website studio ini sendiri — menampilkan layanan web development, portofolio, paket harga, FAQ, dan formulir konsultasi yang terhubung ke WhatsApp.</p>
+                <div class="feat"><span>Layanan</span><span>Portofolio</span><span>Paket Harga</span><span>Form Konsultasi</span></div>
+                <a class="visit" href="https://terlahirmanusia.my.id" target="_blank" rel="noopener">Kunjungi Website →</a>
+                <a class="visit" href="https://wahidnazmudin.vercel.app" target="_blank" rel="noopener">Portofolio pribadi →</a>
               </div>
             </article>
             <article class="work reveal" data-cat="sistem">
-              <div class="visual v-fin">
-                <span class="status concept">Concept / Development</span>
-                <span class="ini">Terlahir Finance</span>
-                <span class="dom">saas · financial management system</span>
+              <div class="visual" aria-hidden="true">
+                <div class="mock-bar"><span class="dot"></span>terlahir-finance.app/dashboard</div>
+                <div class="mini">
+                  <div class="mini-dash">
+                    <div class="mini-side"><span class="on">Ringkasan</span><span>Transaksi</span><span>Persetujuan</span><span>Laporan</span></div>
+                    <div>
+                      <div class="mini-cards"><div>Arus Kas</div><div>Menunggu Persetujuan</div><div>Invoice</div></div>
+                      <div class="mini-chart"><i style="height:40%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:60%"></i><i style="height:95%"></i></div>
+                    </div>
+                  </div>
+                  <p class="mock-note">Ilustrasi tampilan</p>
+                </div>
               </div>
               <div class="body">
-                <span class="cat">SaaS &amp; Financial Management System</span>
+                <div class="meta"><span class="status concept">Konsep</span><span class="cat">SaaS &amp; Financial Management System</span></div>
                 <h3>Terlahir Finance</h3>
                 <p>Konsep aplikasi manajemen keuangan berbasis web dengan sistem multi-user, approval, pencatatan transaksi, dan dashboard profesional.</p>
                 <div class="feat"><span>Multi-User</span><span>Sistem Approval</span><span>Dashboard Keuangan</span></div>
               </div>
             </article>
             <article class="work reveal" data-cat="sistem">
-              <div class="visual v-desa">
-                <span class="status concept">Concept / Development</span>
-                <span class="ini">Desa Bersih</span>
-                <span class="dom">digital management system</span>
+              <div class="visual" aria-hidden="true">
+                <div class="mock-bar"><span class="dot"></span>desa-bersih.app/jadwal</div>
+                <div class="mini">
+                  <table class="mini-table">
+                    <tr><th colspan="2">Jadwal Pengangkutan</th></tr>
+                    <tr><td>Senin — Zona Pasar</td><td class="st-ok">Selesai</td></tr>
+                    <tr><td>Rabu — Zona Sekolah</td><td>Terjadwal</td></tr>
+                    <tr><td>Jumat — Zona Perumahan</td><td>Terjadwal</td></tr>
+                  </table>
+                  <span class="mini-chip">Monitoring Sampah</span>
+                  <p class="mock-note">Ilustrasi tampilan</p>
+                </div>
               </div>
               <div class="body">
-                <span class="cat">Digital Management System</span>
+                <div class="meta"><span class="status concept">Konsep</span><span class="cat">Digital Management System</span></div>
                 <h3>Desa Bersih</h3>
                 <p>Konsep sistem pengelolaan kebersihan lingkungan yang mencakup pengelolaan petugas, jadwal pengangkutan, monitoring sampah, dan pengelompokan sampah.</p>
                 <div class="feat"><span>Manajemen Petugas</span><span>Jadwal Angkut</span><span>Monitoring Sampah</span></div>
@@ -831,7 +863,7 @@
             </details>
             <details>
               <summary>Ada contoh website yang sudah dibuat?</summary>
-              <p class="a">Ada. Contoh pekerjaan nyata: CV AKMJ (Company Profile &amp; Electronic Service Website), Delta Cool Indo (deltacoolindo.com), dan Terlahir Manusia (wahidnazmudin.vercel.app). Terlahir Finance dan Desa Bersih adalah konsep yang sedang dikembangkan, bukan proyek klien selesai.</p>
+              <p class="a">Ada. Contoh pekerjaan nyata: Delta Minimarket (minimarketmurah.com), Delta Cool Indo (deltacoolindo.com), dan Terlahir Manusia (terlahirmanusia.my.id). Terlahir Finance dan Desa Bersih adalah konsep yang sedang dikembangkan, bukan proyek klien selesai.</p>
             </details>
           </div>
         </div>
